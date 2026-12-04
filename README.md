@@ -20,6 +20,7 @@ python3 -c "from cleaner import sort_rows; print(sort_rows([['name', 'score'], [
 - Select and reorder columns with select_columns(rows, columns)
 - Pad ragged rows with fill_missing(rows, value="")
 - Sort rows by a named column with sort_rows(rows, column, reverse=False)
+- Count column values with count_values(rows, column)
 - One-call cleanup with clean_file(source, destination)
 - Custom input and output delimiters with load_rows, write_rows, and clean_file
 
