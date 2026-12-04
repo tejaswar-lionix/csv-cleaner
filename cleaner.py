@@ -88,6 +88,21 @@ def sort_rows(rows, column, reverse=False):
     return [header] + body
 
 
+def count_values(rows, column):
+    """Count values in a column, ordered by descending frequency."""
+    if not rows:
+        return {}
+    header = list(rows[0])
+    if column not in header:
+        raise ValueError(f"unknown column: {column}")
+    index = header.index(column)
+    counts = {}
+    for row in rows[1:]:
+        value = row[index] if index < len(row) else ""
+        counts[value] = counts.get(value, 0) + 1
+    return dict(sorted(counts.items(), key=lambda item: (-item[1], item[0])))
+
+
 def load_rows(path, delimiter=","):
     with open(path, newline="", encoding="utf-8") as handle:
         return list(csv.reader(handle, delimiter=delimiter))

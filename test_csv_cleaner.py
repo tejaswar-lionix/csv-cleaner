@@ -110,6 +110,44 @@ class SortRowsTests(unittest.TestCase):
         self.assertEqual(sort_rows([], "score"), [])
 
 
+class CountValuesTests(unittest.TestCase):
+    def test_counts_values(self):
+        from cleaner import count_values
+
+        rows = [
+            ["name", "score"],
+            ["ada", "10"],
+            ["grace", "9"],
+            ["ada", "10"],
+        ]
+        self.assertEqual(count_values(rows, "name"), {"ada": 2, "grace": 1})
+        self.assertEqual(count_values(rows, "score"), {"10": 2, "9": 1})
+
+    def test_orders_by_count_then_value(self):
+        from cleaner import count_values
+
+        rows = [["name"], ["b"], ["a"], ["c"], ["a"], ["b"], ["d"]]
+        self.assertEqual(list(count_values(rows, "name")), ["a", "b", "c", "d"])
+
+    def test_trailing_missing_cells_count_as_empty(self):
+        from cleaner import count_values
+
+        rows = [["name", "score"], ["ada", "10"], ["grace"], ["alan"]]
+        self.assertEqual(count_values(rows, "score"), {"": 2, "10": 1})
+
+    def test_unknown_column_raises(self):
+        from cleaner import count_values
+
+        rows = [["name", "score"], ["ada", "10"]]
+        with self.assertRaises(ValueError):
+            count_values(rows, "age")
+
+    def test_empty_rows(self):
+        from cleaner import count_values
+
+        self.assertEqual(count_values([], "score"), {})
+
+
 class CleanFileTests(unittest.TestCase):
     def test_clean_file_reports_and_writes(self):
         from cleaner import clean_file
